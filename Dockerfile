@@ -10,6 +10,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
     HERMES_INSTALL_DIR=/usr/local/lib/hermes-agent \
     PYTHONUNBUFFERED=1
 
+# An explicit installer directory selects the user-scoped launcher layout.
+# Keep the launcher discoverable during Docker build and gateway startup.
+ENV PATH="/root/.local/bin:${PATH}"
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        bash ca-certificates curl git openssh-client build-essential ffmpeg ripgrep \
